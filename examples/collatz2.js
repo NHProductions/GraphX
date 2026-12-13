@@ -34,7 +34,6 @@ function dispNum(globalGraph, yOffset, num) {
     var collatzValue = collatzForNumber(num);
     console.log(`${num} => ${collatzValue}`);
 
-    var scale = 100;
     var previousNode = null;
 
     for (var i = 0; i < collatzValue.length; i++) {
