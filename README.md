@@ -220,6 +220,8 @@ function main(globalGraph, node) {
 	return toRet;
 }
 ```
+There's some more examples in the examples folder, including a collatz visualizer & pascal's triangle.
+
 ### Execution Behavior:
 Algorithms execute in a web worker, using a copy of the graph. During execution, console messages are collected and displayed. Javascript errors are also displayed with stack info when available. If another algorithm is started while one is running, it is terminated. Execution is stopped after 200 seconds.
 
