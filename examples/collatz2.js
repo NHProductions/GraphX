@@ -1,5 +1,7 @@
 
 // Example: Collatz Conjecture Graph for visualizing collatz for a range of numbers.
+// Green nodes represent a starting number (i.e, a number that's in toDisplay).
+// Blue nodes represent the 4-2-1 loop, as that's where the collatz function terminates.
 // To use it, change this array:
 var scale = 100; // scale value to multiply the number's position; keep at 100 if you want it on the grid.
 var toDisplay = [3,5,7,9,11,13]; // Numbers that get displayed.
@@ -54,11 +56,11 @@ function dispNum(globalGraph, yOffset, num) {
             if (value == num) currentNode.color = "rgb(0,255,0)";
             globalGraph.nodes.push(currentNode);
         }
-
         if (previousNode != null) {
             addEdgeIfNotExists(globalGraph, currentNode, previousNode);
         }
         if (value == num) currentNode.color = "rgb(0,255,0)";
+        if ([1,2,4].includes(value)) currentNode.color = "rgb(0,0,255)";
         previousNode = currentNode;
     }
 }
