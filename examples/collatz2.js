@@ -1,6 +1,5 @@
 
-
-// Example: Collatz Conjecture Graph for starting n < another number.
+// Example: Collatz Conjecture Graph for visualizing collatz for a range of numbers.
 function collatzForNumber(num) {
     var numcpy = num;
     var toReturn = [num];
@@ -50,21 +49,21 @@ function dispNum(globalGraph, yOffset, num) {
                 yPos + yOffset,
                 String(value)
             );
-
+            if (value == num) currentNode.color = "rgb(0,255,0)";
             globalGraph.nodes.push(currentNode);
         }
 
         if (previousNode != null) {
             addEdgeIfNotExists(globalGraph, currentNode, previousNode);
         }
-
+        if (value == num) currentNode.color = "rgb(0,255,0)";
         previousNode = currentNode;
     }
 }
 function main(globalGraph, node) {
     globalGraph = new graph([], []);
     var scale = 100; // scale value to multiply the number.
-    var toDisplay = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24]; // Numbers that get displayed.
+    var toDisplay = [3,5,7,9,11,13]; // Numbers that get displayed.
     toDisplay.forEach((num, idx) => {
         var yScalingForThisNum = idx*20*Math.log10(toDisplay.length); // Change to whatever scaling you want.
         dispNum(globalGraph, yScalingForThisNum, num);
