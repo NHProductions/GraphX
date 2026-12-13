@@ -1,5 +1,8 @@
 
 // Example: Collatz Conjecture Graph for visualizing collatz for a range of numbers.
+// To use it, change this array:
+var scale = 100; // scale value to multiply the number's position; keep at 100 if you want it on the grid.
+var toDisplay = [3,5,7,9,11,13]; // Numbers that get displayed.
 function collatzForNumber(num) {
     var numcpy = num;
     var toReturn = [num];
@@ -62,8 +65,6 @@ function dispNum(globalGraph, yOffset, num) {
 }
 function main(globalGraph, node) {
     globalGraph = new graph([], []);
-    var scale = 100; // scale value to multiply the number.
-    var toDisplay = [3,5,7,9,11,13]; // Numbers that get displayed.
     toDisplay.forEach((num, idx) => {
         var yScalingForThisNum = idx*20*Math.log10(toDisplay.length); // Change to whatever scaling you want.
         dispNum(globalGraph, yScalingForThisNum, num);
