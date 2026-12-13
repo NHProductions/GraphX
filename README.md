@@ -28,7 +28,9 @@
 ### Requirements
 GraphX runs in any modern browser that supports SVG, Web Workers, & the Blob API.
 ### Running the editor
-Download the files in the repo, putting them all in the same directory. Then, run index.html.
+
+There's two ways to run the files: Serving them from a server, and directly running the html page.
+Either method requires downloading all the files in the repo and putting them all in the same directory. If you choose to run it from a server, then open a terminal in the directory, and run "node nodeStart.js"; it will show you the URL that you can access the server in your browser. If you are using the index.html, then open index.html in any modern browser.
 ## Interface & Controls
 The toolbar is on the bottom left corner of the canvas. Select a tool and interact with the graph to perform an operation:
 | Control | Function |
